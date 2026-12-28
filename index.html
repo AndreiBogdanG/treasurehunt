@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celălalt Brașov</title>
+<meta name="claude:search" content="Joc de tip treasure hunt pe jos prin Brașov, în română, pe o hartă 3D a unui oraș paralel la apus. Jucătorul primește mesaje de la un străjer din Kronstadt, rezolvă puzzle-uri, găsește locuri istorice reale și introduce parole. Locurile apar pe hartă abia după ce sunt descoperite. City quest, scavenger hunt, hartă 3D.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Alegreya+Sans:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#16202b;--card:#f3f4f1;--soft:#e2e6e4;--line:#16202b2e;--red:#9c2f1c;--mut:#4a5762;--serif:Alegreya,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#141a26;color:var(--ink);font:500 18px/1.48 "Alegreya Sans","Segoe UI",sans-serif}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(38px,10vw,60px)}h2{font-size:29px}h3{font-size:22px}p{margin:0}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d98324;outline-offset:2px}
+a{color:var(--red);font-weight:700}[hidden]{display:none!important}
+.btn{background:var(--red);color:#fff;font-weight:700;border-radius:3px;padding:11px 22px;min-height:50px}.btn2{border:1.5px solid currentColor;border-radius:3px;padding:7px 16px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mut{color:var(--mut);font-size:16px}
+input[type=text]{width:100%;min-height:52px;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:3px;padding:10px 14px;font-size:19px;font-weight:700}
+#harta{position:fixed;inset:0;touch-action:none;cursor:grab;outline:none}#harta canvas{display:block;width:100%;height:100%}.semne{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#vig{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0a0f1a99,#0a0f1a00 19%)}
+.m{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;display:grid;place-items:center;pointer-events:auto;padding:0}
+.m i{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font:800 16px/1 "Alegreya Sans",sans-serif;background:#ffc070;color:#2a1608;border:1.5px solid #fff3dc;box-shadow:0 0 16px #ffae4d}
+.m.st i{width:16px;height:16px;background:#fff;box-shadow:0 0 14px #fff}.m.cur i{transform:scale(1.35)}
+header{position:fixed;top:12px;left:16px;right:16px;color:#f6efe2;display:flex;justify-content:space-between;gap:10px;pointer-events:none;text-shadow:0 1px 8px #000b}header b{font:700 21px/1.1 var(--serif)}
+#prog{display:flex;gap:4px;margin-top:8px}#prog i{width:18px;height:4px;background:#ffffff4d}#prog i.d{background:#ffc070}
+#foaie{position:fixed;left:0;right:0;bottom:0;height:58dvh;background:var(--card);display:grid;grid-template-rows:auto minmax(0,1fr);transition:transform .45s cubic-bezier(.3,.8,.3,1);box-shadow:0 -8px 30px #0007}
+#foaie.jos{transform:translateY(calc(100% - 58px - env(safe-area-inset-bottom,0px)))}
+nav{display:flex;border-bottom:1px solid var(--line)}nav button{flex:1;min-height:57px;font-weight:700;border-bottom:3px solid transparent;padding:0 6px}nav button[aria-current=true]{border-color:var(--red)}
+#tr{flex:0 0 58px;font-size:24px;background:var(--soft)}
+#con{overflow-y:auto;padding:18px 18px 30px;display:grid;gap:16px;align-content:start;overscroll-behavior:contain}
+@media(min-width:900px){#foaie{top:0;right:auto;width:420px;height:auto}#foaie.jos{transform:translateX(calc(-100% + 58px))}#foaie.jos nav button:not(#tr){visibility:hidden}header{left:444px}#vig{background:none}}
+.msj{font:italic 500 21px/1.42 var(--serif);white-space:pre-line}.q{background:var(--soft);padding:15px;display:grid;gap:11px;border-radius:3px}
+#msg{color:var(--red);font-weight:700;min-height:1.45em}.aj p{padding:10px 0;border-top:1px solid var(--line)}.aj{display:grid;gap:8px}
+.tile{display:inline-grid;place-items:center;flex:none;width:46px;height:55px;padding:0;border-radius:2px;background:linear-gradient(135deg,#e4e6e3,#b4bab6 55%,#8d9591);color:#161d1a;font:800 32px/1 var(--serif);border:1px solid #59625d}.tile.big{width:80px;height:96px;font-size:60px}
+.it{display:grid;grid-template-columns:50px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}.nr{width:36px;height:36px;border-radius:50%;background:#ffc070;display:grid;place-items:center;font-weight:800;margin:2px 5px}.it b{display:block;line-height:1.25}.it summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:44px}.chip{color:var(--red);font-weight:700;font-size:15px}.chip.u{color:var(--mut)}
+.foto{width:100%;display:block;border-radius:2px}
+.pz{display:grid;gap:12px;justify-items:center}
+.jig{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:100%;aspect-ratio:400/260}.jig button{min-height:0;padding:0;background-size:300% 300%}.jig .s{outline:4px solid #ff9d3c;outline-offset:-4px}
+.boxes{display:flex;gap:4px;justify-content:center;width:100%}.boxes>*{flex:1 1 0;max-width:44px;height:50px;min-height:0;padding:0!important;text-align:center;font:800 22px/1 var(--serif)!important;border:1.5px solid var(--ink);border-radius:2px;background:#fff;display:grid;place-items:center;text-transform:uppercase}
+.gr{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:min(100%,310px)}.gr button{aspect-ratio:1;background:var(--soft);border-radius:2px;font:700 23px/1 var(--serif)}.gr .p{outline:2.5px solid var(--red);outline-offset:-3px}.gr .on{background:var(--ink);color:#fff}
+.soot{position:relative;width:100%;touch-action:none;cursor:crosshair}.soot img{width:100%;display:block;aspect-ratio:400/260;object-fit:cover;pointer-events:none;user-select:none}.soot canvas{position:absolute;inset:0;width:100%;height:100%}
+.tr{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%}.tr button{height:84px;padding:0;color:#fff;font-weight:700;font-size:16px;border-radius:2px}.tr .lit{filter:brightness(1.8)}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.doors button{background:#22313f;color:#fff;border-radius:80px 80px 0 0;padding:28px 7px 12px;font-weight:700;font-size:16px;line-height:1.25}.doors b{display:block;font:700 25px/1.2 var(--serif)}
+.big1{font:700 clamp(24px,7vw,33px)/1.2 var(--serif);letter-spacing:.1em}input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+#intro{position:fixed;inset:0;display:grid;align-content:end;padding:24px max(20px,6vw) calc(26px + env(safe-area-inset-bottom,0px));gap:15px;color:#f8f1e4;overflow-y:auto;background:linear-gradient(#0a0f1a33 0,#0a0f1a66 26%,#0a0f1af0 58%)}#intro>*{max-width:640px}#intro .mut{color:#c9d0d8}#intro label{display:grid;gap:6px;font-weight:700}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:#141a26;color:#f6efe2;padding:26px;transition:opacity .8s;white-space:pre-line}#load>*{max-width:560px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="harta" tabindex="0" role="application" aria-label="Harta 3D a orașului de dincolo. Săgețile rotesc, plus și minus apropie."></div><div id="vig"></div>
+<header id="cap" hidden><div><b id="tit"></b><div id="prog" role="img"></div></div></header>
+<section id="foaie" hidden aria-label="Jocul">
+<nav><button data-t="ind">Indiciu</button><button data-t="jur">Jurnal</button><button data-t="men">Meniu</button><button id="tr" aria-label="Arată sau ascunde panoul">⌄</button></nav>
+<div id="con"></div>
+</section>
+<section id="intro" hidden></section>
+<div id="load"><h2 id="lt">Se caută semnalul…</h2><p id="lm">Se încarcă harta orașului de dincolo.</p></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script src="harta.js"></script>
+<script src="joc.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+{
+  "_ajutor": [
+    "Acesta este fisierul cu tot continutul jocului. Il poti edita cu orice editor de text (Notepad, VS Code).",
+    "Reguli JSON: textele stau intre ghilimele drepte \" \", dupa fiecare camp se pune virgula, mai putin dupa ultimul. In interiorul textelor foloseste ghilimele romanesti „ ”.",
+    "numar = ordinea in joc. id = nume scurt, unic, fara spatii (nu il schimba dupa lansare, de el depinde progresul salvat).",
+    "coordonate = lat si lon din Google Maps (clic dreapta pe loc, apoi clic pe numere). De ele depinde unde apare locul pe harta.",
+    "model = cum arata cladirea 3D: weiss, tesatori, sforii, sinagoga, schei, ecaterina, graft, neagra, sfat, cetatuia. Pentru locuri noi: casa, turn, poarta, biserica, statuie.",
+    "rotatie (optional) = grade, roteste cladirea. scara (optional) = 1 e marimea normala.",
+    "indiciuPrincipal = textul primit de jucator. indiciiAjutor = oricate ajutoare, in ordine; fiecare costa o stea.",
+    "parole = toate raspunsurile acceptate. Nu conteaza diacriticele, literele mari sau spatiile.",
+    "litera = litera primita la descoperire; toate impreuna trebuie sa formeze cuvantFinal. Poate lipsi.",
+    "puzzle (optional) = tip: fire (cuvant), cifru (cuvant, pasi), grila (cuvant), semnal (note: cifre 1-4), arcade, mozaic, ceata. Sterge campul daca nu vrei puzzle.",
+    "fotografie (optional) = de exemplu \"poze/poarta.jpg\"; apare la istorie si in puzzle-urile mozaic si ceata.",
+    "nota (optional) = o informatie care intra in jurnal; folositaLa = numarul locului unde devine utila (11 = la final)."
+  ],
+  "setari": {
+    "titlu": "Celălalt Brașov",
+    "modTest": true,
+    "arataParola": true,
+    "cuvantFinal": "KRONSTADT",
+    "intrebareFinala": "Tu mi-ai dat numele orașului tău. Al meu e în cele nouă litere pe care le-ai strâns. Așază-le și legătura rămâne deschisă.",
+    "ajutorFinal": "Începe cu KRON (coroană) și se termină cu STADT (oraș).",
+    "povesteInceput": [
+      "Pe 21 aprilie 1689, un incendiu a ars mare parte din Brașov. Așa s-a întâmplat în lumea ta.",
+      "Există însă și o ramură în care scânteia s-a stins. Acolo orașul nu a mai ars, nu a fost refăcut și nu a mai crescut. Se cheamă tot Kronstadt și se luminează tot cu felinare.",
+      "Aplicația asta prinde un semnal de acolo. La celălalt capăt e Martin, străjer de noapte. Cele două lumi se ating doar în câteva locuri. Găsește-le în lumea ta, dovedește că ai ajuns, iar ele se vor aprinde și într-a lui."
+    ],
+    "povesteFinal": "Acum văd două orașe unul peste altul: al tău, cu un nume pe munte, și al meu, cu felinarele aprinse. Eu îmi termin rondul. Tu mai plimbă-te puțin. Pietrele sunt aceleași."
+  },
+  "start": {
+    "denumire": "Strada Castelului nr. 77",
+    "coordonate": { "lat": 45.64102, "lon": 25.59300 }
+  },
+  "locuri": [
+    {
+      "numar": 1,
+      "id": "weiss",
+      "denumire": "Colțul Michael Weiss",
+      "coordonate": { "lat": 45.64125, "lon": 25.59343 },
+      "model": "weiss",
+      "indiciuPrincipal": "Mă auzi? Bine. Ieși în stradă și mergi până la prima răscruce.\nAcolo se întâlnesc două străzi. Una îți e cunoscută, pe ea ai plecat. Cealaltă poartă numele unui jude de-al nostru, căzut în luptă lângă Feldioara, în 1612.\nLa noi, numele lui se spune și azi cu pălăria în mână.",
+      "indiciiAjutor": [
+        "Citește plăcuțele de pe clădirile din colț. Cauți un nume de om.",
+        "Este un nume săsesc de cinci litere. În germană, același cuvânt numește culoarea zăpezii."
+      ],
+      "intrebare": "Cum îl chema pe jude? Scrie numele de familie, așa cum apare pe plăcuța străzii.",
+      "parole": ["WEISS", "MICHAEL WEISS"],
+      "litera": "T",
+      "istorie": "Michael Weiss s-a născut la Mediaș în 1569 și a ajuns jude, adică primar, al Brașovului. A condus orașul în conflictul cu principele Gabriel Báthory și a murit pe 16 octombrie 1612, în lupta de lângă Feldioara. Ținea și un jurnal, din care aflăm multe despre Brașovul vremii lui.",
+      "nota": { "titlu": "Un cuvânt săsesc", "text": "„Weiss” înseamnă „alb” în germană.", "folositaLa": 7 }
+    },
+    {
+      "numar": 2,
+      "id": "tesatori",
+      "denumire": "Bastionul Țesătorilor",
+      "coordonate": { "lat": 45.63689, "lon": 25.58900 },
+      "model": "tesatori",
+      "indiciuPrincipal": "Te văd ca pe o lumină mică. Acum ia-o pe strada de pe care ai plecat și ține muntele mereu în stânga.\nMergi până la capătul ei, apoi caută colțul zidului.\nAcolo vegheau cu rândul niște meșteri care aveau două războaie: unul cu ițe, ziua, și altul cu tunuri, noaptea.",
+      "indiciiAjutor": [
+        "Meșterii aceștia făceau pânză. Bastionul lor stă în colțul de sud al cetății.",
+        "Poetul de pe plăcuță a scris „Nunta Zamfirei”. Numărul are o singură cifră."
+      ],
+      "puzzle": { "tip": "fire", "cuvant": "TESATORI", "ajutor": "Pornește de la bobina 1 și urcă pe firul de aceeași culoare." },
+      "intrebare": "Locul are o adresă de poet. Scrie numele de familie al poetului de pe plăcuța străzii, urmat de numărul de la intrare.",
+      "parole": ["COSBUC 9", "GEORGE COSBUC 9"],
+      "litera": "R",
+      "istorie": "Primele două niveluri au fost ridicate între 1421 și 1436, iar celelalte între 1570 și 1573. Zidurile ajung la peste 4 metri grosime. Galeriile interioare de lemn erau folosite de breasla țesătorilor la apărare și la păstrarea proviziilor. Astăzi bastionul este muzeu și adăpostește o machetă a Brașovului de odinioară."
+    },
+    {
+      "numar": 3,
+      "id": "sforii",
+      "denumire": "Strada Sforii",
+      "coordonate": { "lat": 45.63993, "lon": 25.58815 },
+      "model": "sforii",
+      "indiciuPrincipal": "Lasă zidul în spate și întoarce-te printre case.\nCaută o uliță pe care o poți măsura cu brațele. Doi prieteni trec unul după altul, trei se ceartă.\nCând era foc, pe acolo alergau oamenii cu găleți. Dacă nu ești atent, treci pe lângă ea fără să o vezi.",
+      "indiciiAjutor": [
+        "Este cea mai îngustă stradă din oraș și are nume de legat pachete.",
+        "Străbate-o de la un capăt la altul și citește plăcuțele ambelor străzi. Una poartă numele unei porți, alta al unui animal cu coarne rămuroase."
+      ],
+      "puzzle": { "tip": "mozaic", "ajutor": "Începe cu bucățile de cer și așază-le sus." },
+      "intrebare": "Ulița leagă două străzi. Una e numită după o poartă, cealaltă după un animal. Ce animal?",
+      "parole": ["CERB", "CERBUL", "CERBULUI", "STRADA CERBULUI"],
+      "litera": "A",
+      "istorie": "Strada Sforii are între 111 și 135 de centimetri lățime și cam 80 de metri lungime. Apare în documente din secolul al XVII-lea și a fost la început un culoar folosit de pompieri. Leagă Strada Cerbului de Strada Poarta Șchei."
+    },
+    {
+      "numar": 4,
+      "id": "sinagoga",
+      "denumire": "Sinagoga Neologă",
+      "coordonate": { "lat": 45.63925, "lon": 25.58795 },
+      "model": "sinagoga",
+      "indiciuPrincipal": "Aici se întâmplă ceva ciudat. La voi, casa asta s-a înălțat la 1901. La noi apare doar seara, ca un abur, și nimeni nu știe cine a zidit-o.\nNu e biserică și nu e școală, dar are și rugă, și carte. Pe fruntea ei e o stea cu șase colțuri.\nStă retrasă, ascunsă după casele de la stradă. E foarte aproape de tine.",
+      "indiciiAjutor": [
+        "Cauți sinagoga de pe strada care duce spre poarta orașului.",
+        "Numărul e impar și se află între 25 și 31."
+      ],
+      "puzzle": { "tip": "cifru", "cuvant": "SINAGOGA", "pasi": 6, "ajutor": "Numărul de pași e ascuns în mesajul lui Martin: câte colțuri are steaua?" },
+      "intrebare": "Găsește plăcuța cu numărul de la stradă. Ce număr are?",
+      "parole": ["29", "27"],
+      "litera": "K",
+      "istorie": "Sinagoga Neologă a fost construită între 1899 și 1901, după planurile arhitectului Lipót Baumhorn, și inaugurată pe 20 august 1901. Stă în spatele frontului de case, pe o parcelă înconjurată de clădiri. Este și astăzi folosită de comunitate."
+    },
+    {
+      "numar": 5,
+      "id": "schei",
+      "denumire": "Poarta Șchei",
+      "coordonate": { "lat": 45.63917, "lon": 25.58641 },
+      "model": "schei",
+      "indiciuPrincipal": "Mergi pe strada asta până unde se termină cetatea.\nLa noi, acolo e doar o spărtură în zid. Dar în unele seri văd o poartă albă, cu trei guri care înghit lume și nu se satură.\nCine iese pe ea ajunge în cartierul care i-a dat numele.",
+      "indiciiAjutor": [
+        "Este poarta albă pe sub care trec și mașinile, la ieșirea spre Șchei.",
+        "Arcada mare e pentru mașini, cele mici sunt pentru oameni. Scrie cifrele una după alta."
+      ],
+      "puzzle": { "tip": "arcade", "ajutor": "Presupune pe rând că drumul e prin fiecare arcadă și numără câte inscripții ar fi adevărate." },
+      "intrebare": "Codul are trei cifre. Prima: câte arcade are poarta în total. A doua: câte sunt pentru pietoni. A treia: câte sunt pentru mașini.",
+      "parole": ["321"],
+      "atentie": "Aici trec mașini. Privește poarta de pe trotuar.",
+      "litera": "D",
+      "istorie": "Poarta a fost construită între 1827 și 1828, pentru că traficul dintre Cetate și Șchei crescuse mult. Are forma unui arc de triumf cu trei deschideri. Inscripțiile latinești amintesc de vizita împăratului Francisc I din 1817."
+    },
+    {
+      "numar": 6,
+      "id": "ecaterina",
+      "denumire": "Poarta Ecaterinei",
+      "coordonate": { "lat": 45.63950, "lon": 25.58611 },
+      "model": "ecaterina",
+      "indiciuPrincipal": "Poarta albă are o soră mai bătrână, la câțiva pași. Pe asta o știu bine, am stat de strajă la ea.\nPatru turnulețe stau de pază la colțuri, sub coifuri ascuțite. Cine le vedea de departe știa că aici se poate pierde și capul.\nPe deasupra intrării e semnul orașului nostru.",
+      "indiciiAjutor": [
+        "Cauți turnul ca de poveste, cu patru turnulețe, aproape de poarta albă.",
+        "Regii îl poartă pe cap."
+      ],
+      "puzzle": { "tip": "ceata", "ajutor": "Șterge cu mișcări largi, de la stânga la dreapta." },
+      "intrebare": "Deasupra intrării se află vechea stemă a orașului. Ce obiect regesc vezi în ea?",
+      "parole": ["COROANA", "O COROANA", "COROANA REGALA", "CORONA"],
+      "litera": "O",
+      "istorie": "Turnul datează din 1559 și este legat de breasla croitorilor. A înlocuit o poartă mai veche, distrusă de inundația din 1526. Cele patru turnulețe din colțuri arătau că orașul avea dreptul să dea pedeapsa capitală.",
+      "nota": { "titlu": "Semnul orașului", "text": "O coroană cu rădăcini. În latină orașul se numea „Corona”, iar în germană „Orașul Coroanei”.", "folositaLa": 11 }
+    },
+    {
+      "numar": 7,
+      "id": "graft",
+      "denumire": "Bastionul Graft",
+      "coordonate": { "lat": 45.64258, "lon": 25.58731 },
+      "model": "graft",
+      "indiciuPrincipal": "Acum rămâi în afara zidului. Ține-l în dreapta ta și mergi pe lângă firul de apă.\nDupă o vreme, drumul trece pe sub un bastion care stă călare pe pârâu. Îl păzeau șelarii.\nDe acolo urcau, în timp de asediu, bucate și praf de pușcă pentru străjerul din turnul de pe deal.",
+      "indiciiAjutor": [
+        "Bastionul trece ca un pod peste aleea După Ziduri.",
+        "Recitește în jurnal nota de la prima oprire. Turnul are chiar culoarea aceea."
+      ],
+      "puzzle": { "tip": "grila", "cuvant": "GRAFT", "ajutor": "Nordul e sus, estul e la dreapta. Prima literă e cea marcată." },
+      "intrebare": "Pe deal, chiar deasupra bastionului, veghează un turn. Ce culoare are în nume?",
+      "parole": ["ALB", "ALBA", "TURNUL ALB", "WEISS"],
+      "atentie": "Scările spre turnul de pe deal sunt abrupte. Nu trebuie să le urci pentru joc.",
+      "litera": "S",
+      "istorie": "Bastionul Graft a fost ridicat între 1515 și 1521 și făcea legătura dintre cetate și Turnul Alb. De întreținerea lui se ocupa breasla șelarilor. Numele vine de la canalul care trece pe sub el."
+    },
+    {
+      "numar": 8,
+      "id": "neagra",
+      "denumire": "Biserica Neagră",
+      "coordonate": { "lat": 45.64101, "lon": 25.58806 },
+      "model": "neagra",
+      "indiciuPrincipal": "Întoarce-te în cetate, spre cel mai mare acoperiș pe care îl vezi.\nLa voi îi spune lumea după culoarea nopții. La noi nu a ars, așa că îi spunem și acum biserica Fecioarei Maria.\nCaută lângă ea un învățat de bronz. Arată cu mâna spre școala lui.",
+      "indiciiAjutor": [
+        "Este cea mai mare biserică din cetate. Statuia e pe latura de sud.",
+        "Învățatul avea o tipografie. Ce ieșea din ea?"
+      ],
+      "puzzle": { "tip": "ceata", "ajutor": "Șterge cu mișcări largi, de la stânga la dreapta." },
+      "intrebare": "Cu mâna dreaptă, omul de bronz arată spre școală. Ce ține în mâna stângă?",
+      "parole": ["CARTE", "O CARTE", "CARTEA", "CARTI"],
+      "litera": "N",
+      "istorie": "Biserica are 89 de metri lungime, iar turnul ajunge la 65 de metri. Clopotul mare cântărește peste 6 tone. Se povestește că numele îi vine de la incendiul din 1689. Statuia lui Johannes Honterus, reformator și tipograf, este opera lui Harro Magnussen și a fost dezvelită în 1898."
+    },
+    {
+      "numar": 9,
+      "id": "sfat",
+      "denumire": "Casa Sfatului",
+      "coordonate": { "lat": 45.64240, "lon": 25.58889 },
+      "model": "sfat",
+      "indiciuPrincipal": "Asculți? E semnalul meu. Îl sun din turn, din locul unde se strânge tot orașul.\nCasa asta stă singură în mijloc și toți îi dau ocol. Aici se judeca, se hotăra și se închidea lumea.\nCeasul ei privește în toate zările deodată.",
+      "indiciiAjutor": [
+        "Este clădirea cu turn din mijlocul pieței mari.",
+        "Turnul are patru laturi. Câte ore scrie pe un singur ceas? Înmulțește."
+      ],
+      "puzzle": { "tip": "semnal", "note": [1, 2, 3, 2, 4], "ajutor": "Semnalul este: roșu, verde, albastru, verde, mov." },
+      "intrebare": "Dă ocol clădirii și numără cadranele ceasului din turn. Înmulțește numărul lor cu orele de pe un singur cadran.",
+      "parole": ["48"],
+      "litera": "T",
+      "istorie": "Casa Sfatului este legată de o înțelegere din decembrie 1420 dintre Țara Bârsei și breasla blănarilor. A fost sediul conducerii orașului și loc de judecată. Din turn, trâmbițașii anunțau orele și primejdiile. Astăzi este muzeu de istorie."
+    },
+    {
+      "numar": 10,
+      "id": "cetatuia",
+      "denumire": "Cetățuia de pe Strajă",
+      "coordonate": { "lat": 45.6494128705154, "lon": 25.59215103731459 },
+      "model": "cetatuia",
+      "indiciuPrincipal": "Mai e un singur loc, și de acolo ne putem vedea amândoi orașele.\nLasă muntele cel mare în spate, ieși din cetate și caută dealul cu parc din față. Pe vârful lui e altă cetate, mai mică.\nÎn 1529 au luat-o oștenii lui Petru Rareș. Urcă pe alei până la ziduri, apoi întoarce-te cu fața spre oraș.",
+      "indiciiAjutor": [
+        "Dealul se numește Straja sau Dealul Cetății și e la nord de centru. Urci cam 20 de minute.",
+        "Uită-te la muntele de peste oraș, spre vârf. Sunt șase litere albe."
+      ],
+      "puzzle": { "tip": "mozaic", "ajutor": "Începe cu bucățile de cer și așază-le sus." },
+      "intrebare": "La noi, muntele de peste oraș e gol. La voi, văd că scrie ceva pe el, cu litere uriașe. Ce scrie?",
+      "parole": ["BRASOV"],
+      "atentie": "Interiorul este închis pentru lucrări (verificat în decembrie 2026). Rămâi pe alei și respectă împrejmuirile. Iarna aleile pot fi alunecoase.",
+      "istorie": "În 1524 aici era un turn de veghe întărit cu o palisadă de lemn. Oastea lui Petru Rareș l-a distrus în 1529, apoi a fost refăcut. Zidurile cu patru bastioane în colțuri au fost ridicate în 1630 și 1631. A fost pe rând garnizoană, închisoare, arhivă și restaurant. În 2023 a trecut în proprietatea municipiului."
+    }
+  ]
+}
