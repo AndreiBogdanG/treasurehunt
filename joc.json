@@ -11,11 +11,13 @@
     "litera = litera primita la descoperire; toate impreuna trebuie sa formeze cuvantFinal. Poate lipsi.",
     "puzzle (optional) = tip: fire (cuvant), cifru (cuvant, pasi), grila (cuvant), semnal (note: cifre 1-4), arcade, mozaic, ceata. Sterge campul daca nu vrei puzzle.",
     "fotografie (optional) = de exemplu \"poze/poarta.jpg\"; apare la istorie si in puzzle-urile mozaic si ceata.",
+    "lumina (la setari) = auto (zi sau seara, dupa soarele din Brasov), zi sau seara. Jucatorul o poate schimba din Meniu.",
     "nota (optional) = o informatie care intra in jurnal; folositaLa = numarul locului unde devine utila (11 = la final)."
   ],
   "setari": {
     "titlu": "Celălalt Brașov",
     "modTest": true,
+    "lumina": "auto",
     "arataParola": true,
     "cuvantFinal": "KRONSTADT",
     "intrebareFinala": "Tu mi-ai dat numele orașului tău. Al meu e în cele nouă litere pe care le-ai strâns. Așază-le și legătura rămâne deschisă.",
