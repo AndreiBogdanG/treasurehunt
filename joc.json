@@ -15,12 +15,16 @@
     "nota (optional) = o informatie care intra in jurnal; folositaLa = numarul locului unde devine utila (11 = la final).",
     "DOUA MODURI: „indiciuPrincipal” apare in Traseul lui Martin, „indiciuLiber” in Explorarea libera. Un loc cu doar indiciuLiber apare numai in explorare. indiciiAjutorLiber (optional) inlocuieste ajutoarele in modul liber.",
     "distantaDeblocare (la setari) = la cati metri de loc apare intrebarea. Un loc poate avea propria valoare, in campul „distanta”.",
-    "In explorarea libera, literele cuvantului final vin in ordinea descoperirii; ultimul mesaj apare dupa atatea locuri cate litere are cuvantul."
+    "In explorarea libera, literele cuvantului final vin in ordinea descoperirii; ultimul mesaj apare dupa atatea locuri cate litere are cuvantul.",
+    "moduri (la setari) = [\"liber\"] arata doar explorarea libera; [\"liber\", \"traseu\"] lasa jucatorul sa aleaga."
   ],
   "setari": {
     "titlu": "Celălalt Brașov",
     "modTest": true,
     "lumina": "auto",
+    "moduri": [
+      "liber"
+    ],
     "distantaDeblocare": 40,
     "arataParola": true,
     "cuvantFinal": "KRONSTADT",
