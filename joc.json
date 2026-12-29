@@ -4,7 +4,7 @@
     "Reguli JSON: textele stau intre ghilimele drepte \" \", dupa fiecare camp se pune virgula, mai putin dupa ultimul. In interiorul textelor foloseste ghilimele romanesti „ ”.",
     "numar = ordinea in joc. id = nume scurt, unic, fara spatii (nu il schimba dupa lansare, de el depinde progresul salvat).",
     "coordonate = lat si lon din Google Maps (clic dreapta pe loc, apoi clic pe numere). De ele depinde unde apare locul pe harta.",
-    "model = cum arata cladirea 3D: weiss, tesatori, sforii, sinagoga, schei, ecaterina, graft, neagra, sfat, cetatuia. Pentru locuri noi: casa, turn, poarta, biserica, statuie.",
+    "model = cum arata cladirea 3D: weiss, tesatori, sforii, sinagoga, schei, ecaterina, graft, neagra, sfat, cetatuia. Pentru locuri noi: casa, turn, poarta, biserica, statuie. Cladirea de plecare (la start) are modelul castelului77.",
     "rotatie (optional) = grade, roteste cladirea. scara (optional) = 1 e marimea normala.",
     "indiciuPrincipal = textul primit de jucator. indiciiAjutor = oricate ajutoare, in ordine; fiecare costa o stea.",
     "parole = toate raspunsurile acceptate. Nu conteaza diacriticele, literele mari sau spatiile.",
@@ -31,7 +31,8 @@
   },
   "start": {
     "denumire": "Strada Castelului 77",
-    "coordonate": { "lat": 45.64102, "lon": 25.59300 }
+    "model": "castelului77",
+    "coordonate": { "lat": 45.641778550020334, "lon": 25.59431811578865 }
   },
   "locuri": [
     {
